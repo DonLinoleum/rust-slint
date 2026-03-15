@@ -1,0 +1,26 @@
+export component MyButton inherits Rectangle{
+    in-out property<string> btn-text;
+    in-out property<length> font-size: 20px;
+    callback on_clicked;
+
+    animate background {
+        duration: 100ms;
+    }
+
+    background: touch.pressed ? #333 : touch.has-hover ? #444 : #555;
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: #666;
+    clip: true;
+
+    Text{
+        text: root.btn-text;
+        font-size: root.font-size;
+        color: #e3ded1;
+        font-weight: 700;
+    }
+
+    touch := TouchArea{
+        clicked => {root.on_clicked();}
+    }
+}

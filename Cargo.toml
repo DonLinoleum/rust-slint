@@ -1,0 +1,11 @@
+[package]
+name = "mega_app"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+slint="1.5"
+reqwest = {version="0.11", features=["blocking"]}
+
+[build-dependencies]
+slint-build="1.5"

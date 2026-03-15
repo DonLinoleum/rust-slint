@@ -1,0 +1,40 @@
+import { Button, VerticalBox } from "std-widgets.slint";
+import { MyButton } from "button.slint";
+
+export component AppWindow inherits Window {
+    title: "Супер приложение";
+    width: 1024px;
+    height: 768px;
+    background: #121212;
+
+    in-out property<string> result_data:"Тут будет ответ...";
+    callback getData();
+
+    VerticalBox {
+        spacing: 20px;
+        alignment: center;
+
+        Text {
+            text: "Узнаем свой IP адрес";
+            font-size: 40px;
+            color: white;
+            horizontal-alignment: center;
+        }
+        HorizontalLayout {
+        alignment: center;
+        MyButton {
+            btn-text: "Получить данные";
+            font-size:30px;
+            width:400px;
+            height: 100px;
+            on_clicked => {root.getData();}
+        }
+        }
+        Text{
+            text: root.result_data;
+            color: #e3ded1;
+            font-size: 20px;
+            horizontal-alignment: center;
+        }
+    }
+}
